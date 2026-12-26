@@ -1,0 +1,54 @@
+Exported 2026-12-22 by led_enclosure_p25_2tile.py
+Settings: defaults
+
+  enclosure_1x2_piece_A1.stl                     print 1
+  enclosure_1x2_piece_A2.stl                     print 1
+  enclosure_1x2_piece_B1.stl                     print 1
+  enclosure_1x2_piece_B2.stl                     print 1
+  enclosure_1x2_bezel_1.stl                      print 1
+  enclosure_1x2_bezel_2.stl                      print 1
+  enclosure_1x2_bezel_3.stl                      print 1
+  enclosure_1x2_bezel_4.stl                      print 1
+  enclosure_1x2_bezel_plate_all4.stl             (alternative: all 4 bezel corners on one plate)
+  enclosure_1x2_hole_plug.stl                    print 1
+  enclosure_1x2_snap_test.stl                    print 1
+  enclosure_1x2_stand_shoe_print2.stl            print 2 (optional table stand)
+
+led_enclosure_p25_2tile  layout 1x2 (1 x 2 panels)   [seen from the FRONT unless noted]
+  LED area                         320 x 320 mm, 128 x 128 px
+  box outside                      328.0 x 328.0 x 58.0 mm deep
+    over the bezel                 331.5 x 331.5 x 60.6 mm
+  panel depth / free cavity        14.65 / 40.0 mm (panel edge -> wall 1.0 each side)
+  LED face -> diffuser sheet       0.95 mm (ENC_LIP, whole layers)
+  seams                            X 16.50 / Y 19.75 (model frame)
+  piece A1                         180.5 x 147.2 x 58.0 mm on the bed (2 pegs)
+  piece A2                         150.5 x 147.2 x 58.0 mm on the bed (4 pegs)
+  piece B1                         180.5 x 183.8 x 58.0 mm on the bed (0 pegs)
+  piece B2                         150.5 x 183.8 x 58.0 mm on the bed (2 pegs)
+  panel screws                     24 x M3 x 8 socket head + 24 washers 7 x 0.5; 3.9 mm into each insert
+  seam screws                      12 x M3 x 12 socket head + 12 M3 heat-set inserts (M3 x 5.7 long, 4.0 mm hole)
+    L-key swing, worst bolt        75 deg (2.5 mm key, 56/18 mm arms, box on its back)
+    alignment pegs                 8 diamond pegs
+  keyholes                         2: wall screw shank <= 4.5, head <= 8.5 wide and <= 3.5 tall
+    wall screws                    236.2 mm apart, 48.0 mm below the top edge, centred
+    set each screw head            2.6-3.9 mm off the wall (head underside)
+  driver for the panel screws      shaft >= 45 mm, <= 7.9 mm thick
+  power hole, bottom               13 mm, centred, piece B1
+  power hole, side                 left wall, centre 19.0 mm above the bottom
+  barrel-adapter strap             2 anchors 26 mm apart near the power holes
+  zip-tie anchors / vents          12 / 126 back + 44 wall
+  Pi + bonnet                      87 mm left of centre, 35 mm below centre, piece B2; 2x20 header down
+    microSD                        slides out towards the centre, 17 mm free
+    JIN side                       left seen from the front (ENC_PI_SIDE=right, seen from the back)
+    port 1 -> top panel JIN        110 mm apart, ~191 mm routed: ribbon 250 mm or longer
+    port 2 -> 2nd panel JIN        47 mm apart, ~111 mm routed: ribbon 150 mm or longer
+    room over the ribbon plugs     8.4 mm to the panel back (with a 11.0 mm header gap)
+  diffuser sheet                   325.2 x 325.2 mm (+0 / -0.4), 1.016 thick
+  bezel                            4 corners, 5.25 mm face, 12.0 mm skirt
+    snap                           ridge 0.60, flexes 0.45 to go on, presses 0.10 into the groove (1.1% skirt strain: print the bezel in PETG)
+    sheet thickness that works     1.00-1.17 mm (clamped, ridge >= 0.2 engaged); outside that set ENC_DIFFUSER_T
+    bz1                            165.6 x 165.6 x 14.6 mm
+    bz2                            165.6 x 165.6 x 14.6 mm
+    bz3                            165.6 x 165.6 x 14.6 mm
+    bz4                            165.6 x 165.6 x 14.6 mm
+  table shoes (optional)           2, centres 40 mm in from each side, 10 deg lean back

@@ -1,0 +1,25 @@
+# ledmatrix relay: `docker compose up -d --build` in this folder builds the image from the repo
+# and starts it (or use Portainer / Unraid's Compose Manager). Set the two addresses below.
+# The native Unraid template is unraid/ledmatrix-relay.xml; both set the same things.
+services:
+  relay:
+    build:
+      context: ..                      # the repo root: the image needs ledwire/ too
+      dockerfile: relay/Dockerfile
+    image: ledmatrix-relay:latest      # or your-registry/ledmatrix-relay:latest (publish-local.sh)
+    container_name: ledmatrix-relay
+    restart: unless-stopped
+    # Host networking: NDI discovers sources over mDNS and connects on dynamic ports, which
+    # bridge networking would hide. It also keeps the Pi's view of the sender address stable.
+    network_mode: host
+    environment:
+      LEDMATRIX_HOST: 192.168.1.50     # your Pi's address
+      LEDMATRIX_PORT: 47338            # the Pi's live.port (config/dashboard.yaml)
+      NDI_SOURCE: Arena                # part of the NDI source name: "PC (Arena - Composition)"
+      NDI_EXTRA_IPS: 192.168.1.20      # your Resolume PC: asked for its sources directly (no mDNS here)
+      NDI_BANDWIDTH: lowest            # Resolume's 640 px preview stream: plenty for 128 px
+      FIT: cover                       # cover (crop to fill) | contain (letterbox) | stretch
+      JPEG_QUALITY: 95
+      MAX_FPS: 60
+      MAX_MBPS: 12                     # busier frames get a lower JPEG quality above this
+      STATUS_PORT: 47380               # status page + health check; 0 = off

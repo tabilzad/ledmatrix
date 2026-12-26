@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Unraid template for the ledmatrix relay. Install: copy to the flash drive as
+     /boot/config/plugins/dockerMan/templates-user/my-ledmatrix-relay.xml, then
+     Docker > Add Container > Template: ledmatrix-relay. Set Repository to the image you
+     pushed with relay/publish-local.sh, and the Pi / Resolume PC addresses. -->
+<Container version="2">
+  <Name>ledmatrix-relay</Name>
+  <Repository>registry.example.lan/ledmatrix-relay:latest</Repository>
+  <Registry/>
+  <Network>host</Network>
+  <Privileged>false</Privileged>
+  <Shell>sh</Shell>
+  <Overview>Receives Resolume Arena's NDI output, scales it to the 128x128 LED matrix and streams it to the Pi as JPEG frames over UDP. The status page shows what is being sent.</Overview>
+  <Category>MediaServer:Video Tools:</Category>
+  <WebUI>http://[IP]:47380/</WebUI>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <Config Name="Pi address" Target="LEDMATRIX_HOST" Default="" Mode="" Description="IP or host name of the LED matrix Pi." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Pi port" Target="LEDMATRIX_PORT" Default="47338" Mode="" Description="UDP port of the Pi's live mode (live.port in config/dashboard.yaml)." Type="Variable" Display="always" Required="true" Mask="false">47338</Config>
+  <Config Name="NDI source" Target="NDI_SOURCE" Default="Arena" Mode="" Description="Part of the NDI source name, case-insensitive. Resolume's composition output is called 'PC-NAME (Arena - Composition)'." Type="Variable" Display="always" Required="true" Mask="false">Arena</Config>
+  <Config Name="NDI extra IPs" Target="NDI_EXTRA_IPS" Default="" Mode="" Description="Comma-separated IPs of the machines running Resolume, asked for their sources directly. Needed: the container runs no mDNS daemon." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="NDI bandwidth" Target="NDI_BANDWIDTH" Default="lowest|highest" Mode="" Description="lowest: the sender's preview stream (640 px from Resolume), plenty for 128 px and less CPU. highest: full resolution." Type="Variable" Display="advanced" Required="false" Mask="false">lowest</Config>
+  <Config Name="Fit" Target="FIT" Default="cover|contain|stretch" Mode="" Description="cover: crop the middle to fill the panel; contain: letterbox; stretch: ignore the aspect ratio." Type="Variable" Display="advanced" Required="false" Mask="false">cover</Config>
+  <Config Name="JPEG quality" Target="JPEG_QUALITY" Default="95" Mode="" Description="50-100. Frames over the bandwidth cap are sent at a lower quality." Type="Variable" Display="advanced" Required="false" Mask="false">95</Config>
+  <Config Name="Max fps" Target="MAX_FPS" Default="60" Mode="" Description="Frame-rate cap." Type="Variable" Display="advanced" Required="false" Mask="false">60</Config>
+  <Config Name="Max Mbit/s" Target="MAX_MBPS" Default="12" Mode="" Description="Bandwidth cap for the Pi's Wi-Fi link (2.4 GHz: 12 Mbit/s measured loss-free)." Type="Variable" Display="advanced" Required="false" Mask="false">12</Config>
+  <Config Name="Status port" Target="STATUS_PORT" Default="47380" Mode="" Description="Status page and health check (WebUI). 0 turns it off." Type="Variable" Display="advanced" Required="false" Mask="false">47380</Config>
+  <Config Name="Source" Target="SOURCE" Default="ndi|test" Mode="" Description="test: a moving test pattern instead of NDI, to check the path to the Pi." Type="Variable" Display="advanced" Required="false" Mask="false">ndi</Config>
+</Container>

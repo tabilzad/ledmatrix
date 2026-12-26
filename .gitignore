@@ -1,0 +1,22 @@
+# Secrets
+config/secrets.env
+*.env
+!*.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-cad/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Build outputs
+tools/testpattern/testpattern
+*.o
+
+# Emulator / local
+.cache/
+.DS_Store
+.state/

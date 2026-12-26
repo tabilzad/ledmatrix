@@ -1,0 +1,254 @@
+solid PythonSCAD_Model
+  facet normal 0 -1 0
+    outer loop
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -116.14999999999999 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -116.14999999999999 16.95 2.65
+      vertex -116.14999999999999 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -116.14999999999999 16.95 2.65
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -116.14999999999999 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -131.04999999999998 -16.95 34.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -131.04999999999998 16.95 34.65
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -131.04999999999998 -16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -131.04999999999998 16.95 34.65
+      vertex -131.04999999999998 -16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -116.14999999999999 16.95 2.65
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -131.04999999999998 16.95 2.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -131.04999999999998 -16.95 2.65
+      vertex -131.04999999999998 16.95 34.65
+      vertex -131.04999999999998 16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -131.04999999999998 16.95 34.65
+      vertex -116.14999999999999 16.95 2.65
+      vertex -131.04999999999998 16.95 2.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -116.14999999999999 16.95 2.65
+      vertex -116.14999999999999 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -131.04999999999998 16.95 34.65
+      vertex -116.14999999999999 -16.95 34.65
+      vertex -116.14999999999999 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -116.14999999999999 16.95 2.65
+      vertex -131.04999999999998 16.95 34.65
+      vertex -116.14999999999999 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 131.04999999999998 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 131.04999999999998 16.95 2.65
+      vertex 131.04999999999998 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 131.04999999999998 16.95 2.65
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 131.04999999999998 -16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 116.14999999999999 -16.95 34.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 116.14999999999999 16.95 34.65
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 116.14999999999999 -16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 116.14999999999999 16.95 34.65
+      vertex 116.14999999999999 -16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 131.04999999999998 16.95 2.65
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 116.14999999999999 16.95 2.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 116.14999999999999 -16.95 2.65
+      vertex 116.14999999999999 16.95 34.65
+      vertex 116.14999999999999 16.95 2.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 116.14999999999999 16.95 34.65
+      vertex 131.04999999999998 16.95 2.65
+      vertex 116.14999999999999 16.95 2.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 131.04999999999998 16.95 2.65
+      vertex 131.04999999999998 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 116.14999999999999 16.95 34.65
+      vertex 131.04999999999998 -16.95 34.65
+      vertex 131.04999999999998 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 131.04999999999998 16.95 2.65
+      vertex 116.14999999999999 16.95 34.65
+      vertex 131.04999999999998 16.95 34.65
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 28.5 -1.5999999999999996 2.65
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 14.5 -1.5999999999999996 34.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 28.5 20.200000000000003 2.65
+      vertex 28.5 -1.5999999999999996 2.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 28.5 20.200000000000003 2.65
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 28.5 -1.5999999999999996 2.65
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 28.5 20.200000000000003 2.65
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 14.5 20.200000000000003 2.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 14.5 20.200000000000003 34.65
+      vertex 14.5 20.200000000000003 2.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 14.5 20.200000000000003 34.65
+      vertex 28.5 20.200000000000003 2.65
+      vertex 14.5 20.200000000000003 2.65
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 14.5 20.200000000000003 34.65
+      vertex 14.5 -1.5999999999999996 2.65
+      vertex 14.5 -1.5999999999999996 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 14.5 20.200000000000003 34.65
+      vertex 14.5 -1.5999999999999996 34.65
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 28.5 20.200000000000003 2.65
+      vertex 28.5 20.200000000000003 34.65
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 28.5 20.200000000000003 2.65
+      vertex 14.5 20.200000000000003 34.65
+      vertex 28.5 20.200000000000003 34.65
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 14.5 20.200000000000003 34.65
+      vertex 28.5 -1.5999999999999996 34.65
+      vertex 28.5 20.200000000000003 34.65
+    endloop
+  endfacet
+endsolid PythonSCAD_Model

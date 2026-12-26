@@ -1,0 +1,37 @@
+# Panel/driver settings: the single source of truth for every tool on the Pi.
+# Keys are rpi-rgb-led-matrix command-line flags without the "--led-" prefix.
+# true  -> flag is passed bare (e.g. --led-no-hardware-pulse)
+# false / "" / null -> flag is omitted (library default applies)
+#
+# Hardware:      2x P2.5 128x64 panels (320x160 mm, GM6124AP column drivers, sold as an FM6126A
+#                clone) stacked vertically -> 128x128, 320x320 mm.
+#                Pi Zero 2 W + Adafruit Triple LED Matrix Bonnet: port 1 -> top panel,
+#                port 2 -> bottom panel (two parallel chains). Port 3 stays unused: its pins
+#                carry the power button (GPIO3) and LED ring (GPIO26), see scripts/pi-button.sh.
+#                Bonnet E switch on pin 8 (standard HUB75E).
+# Confirmed 2026-12-23 with tools/testpattern on both panels: border, corners, orientation and
+# colour ramps correct; ~99 Hz refresh, no throttling.
+
+rows: 64
+cols: 128
+chain: 1
+parallel: 2               # one panel per bonnet port; the library stacks parallel chains vertically
+
+gpio-mapping: regular     # Adafruit: "For triple matrix bonnet use regular"
+panel-type: FM6126A       # confirmed: GM6124AP takes the FM6126A init (not tried without it)
+row-addr-type: 0          # confirmed: direct ABCDE (an ICND2038S panel needed 3)
+multiplexing: 0
+rgb-sequence: RGB         # confirmed
+pixel-mapper: ""          # confirmed: none needed, both panels mounted the same way up
+
+slowdown-gpio: 2          # confirmed clean, ~99 Hz at 11 bits; 1 untested (tools/refresh_sweep.sh)
+no-hardware-pulse: false  # OE is on GPIO18 on this bonnet: hardware pulses, no solder mod
+                          # (needs the onboard audio off; scripts/pi-setup.sh does that)
+
+brightness: 50            # panel supply 5 V 10 A (18 A on order); 50 % keeps full white ~1/5
+                          # of max current, and the usage page is mostly dark
+pwm-bits: 11
+pwm-lsb-nanoseconds: 130
+pwm-dither-bits: 0
+limit-refresh: 0          # no cap: the refresh thread has a core to itself (isolcpus=3)
+no-busy-waiting: false

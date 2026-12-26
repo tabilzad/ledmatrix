@@ -1,0 +1,66 @@
+--- a/bindings/python/rgbmatrix/core.pyx
++++ b/bindings/python/rgbmatrix/core.pyx
+@@ -4,6 +4,9 @@
+ from libc.stdint cimport uint8_t, uint32_t, uintptr_t
+ import cython
+ 
++# ledmatrix patch (patches/rgbmatrix-nogil.patch): SetImage and SwapOnVSync release the GIL.
++NOGIL_SWAP = True
++
+ cdef extern from "Python.h":
+     void* PyCapsule_GetPointer(object capsule, const char* name)
+     const char* PyCapsule_GetName(object capsule)
+@@ -57,15 +60,21 @@
+         cdef int **buffer
+         cdef int pixel
+ 
++        cdef int col0 = max(0, -xstart), col1 = min(width, frame_width - xstart)
++        cdef int row0 = max(0, -ystart), row1 = min(height, frame_height - ystart)
++
+         buffer = get_pillow_buffer(image_capsule)
+ 
+-        for col in range(max(0, -xstart), min(width, frame_width - xstart)):
+-            for row in range(max(0, -ystart), min(height, frame_height - ystart)):
+-                pixel = buffer[row][col]
+-                r = (pixel ) & 0xFF
+-                g = (pixel >> 8) & 0xFF
+-                b = (pixel >> 16) & 0xFF
+-                my_canvas.SetPixel(xstart+col, ystart+row, r, g, b)
++        # Row by row (the framebuffer's memory order), and without the GIL so that other
++        # Python threads (e.g. one rendering the next frame) keep running meanwhile.
++        with nogil:
++            for row in range(row0, row1):
++                for col in range(col0, col1):
++                    pixel = buffer[row][col]
++                    r = (pixel ) & 0xFF
++                    g = (pixel >> 8) & 0xFF
++                    b = (pixel >> 16) & 0xFF
++                    my_canvas.SetPixel(xstart+col, ystart+row, r, g, b)
+ 
+ cdef class FrameCanvas(Canvas):
+     def __dealloc__(self):
+@@ -284,7 +293,12 @@
+     # If you combine this with RGBMatrixOptions.limit_refresh_rate_hz you can create
+     # time-correct animations.
+     def SwapOnVSync(self, FrameCanvas newFrame, uint8_t framerate_fraction = 1):
+-        return __createFrameCanvas(self.__matrix.SwapOnVSync(newFrame.__canvas, framerate_fraction))
++        # Waiting for the vertical sync can take a whole refresh period: release the GIL.
++        cdef cppinc.RGBMatrix* matrix = self.__matrix
++        cdef cppinc.FrameCanvas* canvas = newFrame.__canvas
++        with nogil:
++            canvas = matrix.SwapOnVSync(canvas, framerate_fraction)
++        return __createFrameCanvas(canvas)
+ 
+     property luminanceCorrect:
+         def __get__(self): return self.__matrix.luminance_correct()
+--- a/bindings/python/rgbmatrix/cppinc.pxd
++++ b/bindings/python/rgbmatrix/cppinc.pxd
+@@ -22,7 +22,7 @@
+         void SetBrightness(uint8_t)
+         uint8_t brightness()
+         FrameCanvas *CreateFrameCanvas()
+-        FrameCanvas *SwapOnVSync(FrameCanvas*, uint8_t)
++        FrameCanvas *SwapOnVSync(FrameCanvas*, uint8_t) nogil
+ 
+     cdef cppclass FrameCanvas(Canvas):
+         bool SetPWMBits(uint8_t)

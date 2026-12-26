@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""ledmatrix: switch what the LED matrix shows, from a shell on the Pi (e.g. over ssh).
+
+  ledmatrix                       show what's on screen (mode, animation, fps, brightness)
+  ledmatrix anim                  animations, cycling or on one, as last set
+  ledmatrix anim NAME             stay on one animation (see: ledmatrix list)
+  ledmatrix anim next | prev      step through the animations
+  ledmatrix anim cycle            back to cycling
+  ledmatrix live                  live mode: frames from the relay (Resolume over NDI)
+  ledmatrix live auto on | off    let a running stream take over from the other modes
+  ledmatrix claude                example data page: Claude usage (needs your own login)
+  ledmatrix list                  modes and animations
+  ledmatrix brightness [1-100]    show or set the brightness (kept across restarts)
+  ledmatrix on | off              screen on / off (like a tap on the power button)
+  ledmatrix fps on | off          frame-rate overlay in the corner (animations, live)
+  ledmatrix white [SECONDS]       full white at the current brightness, to measure the power
+                                  draw (default 60 s, at most 600; then back to what it was)
+  ledmatrix white off             end the white test early
+
+Talks to the running dashboard (ledmatrix.service) over UDP on 127.0.0.1; standard library
+only, so it runs with the system python3. Port: $LEDMATRIX_PORT or 47337 (dashboard.yaml's
+control.port must match).
+"""
+import json
+import os
+import socket
+import sys
+
+DEFAULT_PORT = 47337
+USAGE = __doc__.split("\n\n")[1]
+
+
+def request(cmd, arg=None, timeout=2.0):
+    port = int(os.environ.get("LEDMATRIX_PORT", DEFAULT_PORT))
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.settimeout(timeout)
+        s.sendto(json.dumps({"cmd": cmd, "arg": arg}).encode(), ("127.0.0.1", port))
+        try:
+            data, _ = s.recvfrom(65536)
+        except (socket.timeout, ConnectionResetError):
+            sys.exit("no answer from the dashboard: is it running?  systemctl status ledmatrix")
+    return json.loads(data)
+
+
+def parse(argv):
+    """argv -> (cmd, arg); raises SystemExit with usage on nonsense."""
+    if not argv or argv == ["status"]:
+        return "status", None
+    word, rest = argv[0], argv[1:]
+    if word in ("-h", "--help", "help"):
+        print(__doc__.strip())
+        sys.exit(0)
+    if word == "live" and len(rest) == 2 and rest[0] == "auto" and rest[1] in ("on", "off"):
+        return "live_auto", rest[1]
+    one = rest[0] if rest else None
+    if len(rest) > 1:
+        sys.exit(USAGE)
+    if word in ("claude", "usage") and not rest:
+        return "mode", "claude"
+    if word in ("anim", "animation", "art"):
+        return "anim", one
+    if word == "mode" and one:
+        return "mode", {"animation": "anim", "usage": "claude"}.get(one, one)
+    if word in ("live", "stream") and not rest:
+        return "live", None
+    if word == "list" and not rest:
+        return "list", None
+    if word == "brightness":
+        return "brightness", one
+    if word in ("on", "off") and not rest:
+        return "screen", word
+    if word == "fps" and one in ("on", "off"):
+        return "fps", one
+    if word == "white":
+        return "white", one
+    sys.exit(USAGE)
+
+
+MODE_NAMES = {"claude": "Claude usage", "anim": "animations", "live": "live mode"}
+
+
+def show_status(st):
+    live = st.get("live") or {}
+    if st.get("showing") == "white":
+        b = st["brightness"]
+        mode = (f"white test: full white at {b} % brightness = {100 * led_drive(b):.0f} % of "
+                f"full LED drive, {st.get('white_seconds_left', 0)} s left")
+    elif st.get("showing") == "live" and live.get("active"):
+        mode = f"live stream from {(live.get('source') or '?').split(':')[0]}"
+        if st["mode"] != "live":
+            mode += f" (over {MODE_NAMES.get(st['mode'], st['mode'])})"
+    elif st["mode"] == "anim":
+        how = "this one only" if st["anim_pinned"] else f"cycling every {st['cycle_seconds']:g} s"
+        mode = f"animation: {st['anim']} ({how})"
+    elif st["mode"] == "live":
+        mode = f"live mode, waiting for the relay (UDP port {live.get('port', '?')})"
+    else:
+        mode = "Claude usage"
+    rows = [("showing", mode), ("screen", st["screen"]), ("brightness", f"{st['brightness']} %")]
+    if "fps" in st:
+        rows.append(("frame rate", f"{st['fps']:.1f} fps of {st['target_fps']} "
+                                   f"(rendering {st['render_ms']:.1f} ms/frame)"))
+    if live.get("active"):
+        rows.append(("stream", f"{live['fps']:.1f} fps, {live['kb_per_frame']:.1f} KB/frame "
+                               f"{live['codec']}, {live['incomplete_pct']:.1f} % frames incomplete"))
+    elif "idle_seconds" in live:
+        rows.append(("stream", f"none (last from {(live.get('source') or '?').split(':')[0]}, "
+                               f"{ago(live['idle_seconds'])} ago)"))
+    if "live_auto" in st:
+        rows.append(("live auto", "on (a stream takes over the screen)" if st["live_auto"]
+                     else "off (streams show in live mode only)"))
+    if st.get("usage"):
+        rows.append(("claude", st["usage"]))
+    for k, v in rows:
+        print(f"{k:11s} {v}")
+
+
+def led_drive(brightness):
+    """Share of full LED on-time for full white at this brightness. The LED library maps
+    brightness to CIE 1931 lightness (rpi-rgb-led-matrix lib/framebuffer.cc), so 50 % is ~18 %."""
+    v = float(brightness)
+    return v / 902.3 if v <= 8 else ((v + 16) / 116) ** 3
+
+
+def ago(seconds):
+    seconds = int(seconds)
+    if seconds < 120:
+        return f"{seconds} s"
+    if seconds < 7200:
+        return f"{seconds // 60} min"
+    return f"{seconds // 3600} h"
+
+
+def show_list(reply):
+    st = reply["status"]
+    print("modes:  anim (animations), live (frames from the relay), claude (example usage page)"
+          "\n\nanimations:")
+    for a in reply["animations"]:
+        mark = "*" if st["mode"] == "anim" and a["name"] == st["anim"] else " "
+        print(f" {mark} {a['name']:10s} {a['title']}")
+        if a["credit"]:
+            print(f"   {'':10s} ({a['credit']})")
+
+
+def main(argv):
+    cmd, arg = parse(argv)
+    reply = request(cmd, arg)
+    if not reply.get("ok"):
+        sys.exit(f"ledmatrix: {reply.get('error', 'failed')}")
+    if cmd == "list":
+        show_list(reply)
+    else:
+        show_status(reply["status"])
+    if cmd == "white" and arg not in ("off", "stop"):
+        print("\nmeasure now; it ends by itself, or: ledmatrix white off")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

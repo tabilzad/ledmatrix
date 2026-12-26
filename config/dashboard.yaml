@@ -1,0 +1,36 @@
+# Dashboard behaviour. Panel/driver flags live in matrix.yaml.
+
+# The example data page (docs/example-claude-usage.md): Claude plan usage. Optional; it needs a
+# login with your own credentials (scripts/claude-login.sh) and fetches nothing without one.
+claude:
+  poll_seconds: 300        # never below 300: the usage endpoint rate-limits bursts (~24 h lockouts reported)
+  stale_after_seconds: 900 # dim the numbers when the last good fetch is older than this
+  thresholds:              # bar/number colour: green < warn <= amber < critical <= red
+    warn: 50
+    critical: 80
+
+# Wi-Fi status on the panel (dashboard/wifi.py, via NetworkManager).
+wifi:
+  interface: wlan0
+  # Eco mode (eco_pwm_bits / eco_brightness) is off: it gave NetworkManager CPU time on the
+  # single-core Pi Zero W. The Zero 2 W runs the refresh thread on its own core instead.
+  reconnect_grace_seconds: 3  # brief drops (roaming) don't flash the reconnect screen
+  connected_splash_seconds: 6
+
+# Display modes, switched at runtime with the `ledmatrix` CLI on the Pi (scripts/ledmatrix):
+# "anim" (dashboard/anim, the default), "live" (frames from the relay) and "claude" (the example
+# usage page). The choice is kept in /var/lib/ledmatrix/display.json across restarts.
+control:
+  port: 47337              # UDP on 127.0.0.1 only; scripts/ledmatrix defaults to the same port
+
+animation:
+  fps: 60                  # target; most reach 45-60 on the Zero 2 W, vortex/torus ~30
+  cycle_seconds: 30        # each animation's turn when cycling through all of them
+  fade_seconds: 0.6        # fade in/out between animations
+
+# Live mode (dashboard/live.py): JPEG frames streamed by the relay (relay/, e.g. Resolume's
+# NDI output). A running stream takes over the screen unless `ledmatrix live auto off`.
+live:
+  port: 47338              # UDP, all interfaces; the relay's LEDMATRIX_PORT must match
+  timeout_seconds: 3       # stream counts as gone after this long without frames (relay keepalive: 1 s)
+  allow: []                # sender addresses/networks allowed, e.g. [192.168.1.10]; empty = anyone

@@ -1,0 +1,4 @@
+# The relay container's packages (the Pi does not need these).
+ndi-python==6.3.2.6   # NDI receive; the wheel bundles the NDI 6 runtime (libndi, Vizrt's licence: libndi_licenses.txt)
+numpy>=2.2,<3
+Pillow>=11,<14

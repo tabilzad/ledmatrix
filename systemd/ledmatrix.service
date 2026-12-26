@@ -1,0 +1,24 @@
+[Unit]
+Description=LED matrix: animations, live video and data pages (switch with: ledmatrix)
+# Starts early, before Wi-Fi, so the panel shows the connection attempts during boot.
+# (On a single-core Pi Zero W this needs eco mode; the Zero 2 W has a core to spare.)
+After=local-fs.target
+
+[Service]
+# The repo path placeholder below is filled in by scripts/pi-setup.sh when it installs this unit.
+Type=simple
+# The LED library needs root to start, then drops itself to the 'daemon' user.
+User=root
+WorkingDirectory=@REPO@
+Environment=PYTHONUNBUFFERED=1
+# Token store: owned by daemon so refreshed tokens can be written after the privilege drop.
+Environment=LEDMATRIX_STATE=/var/lib/ledmatrix
+# Font cache: written as root before the drop, then only read.
+Environment=LEDMATRIX_CACHE=/var/cache/ledmatrix
+CacheDirectory=ledmatrix
+ExecStart=@REPO@/.venv/bin/python -m dashboard --hardware
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

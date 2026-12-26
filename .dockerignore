@@ -1,0 +1,6 @@
+# Only the relay image is built from this repo (relay/Dockerfile); it needs ledwire/ and relay/.
+*
+!ledwire/
+!relay/
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledmatrix-dashboard"
+version = "0.1.0"
+description = "Real-time animations, live video and data pages for a 128x128 HUB75 LED matrix on a Raspberry Pi"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6",
+    "Pillow>=10",
+    "numpy>=1.26",
+]
+
+[project.urls]
+Homepage = "https://github.com/tabilzad/ledmatrix"
+
+[project.optional-dependencies]
+# Laptop development: renders to a browser window instead of the panel.
+emulator = ["RGBMatrixEmulator>=0.11"]
+dev = ["pytest>=8"]
+# On the Pi, the real `rgbmatrix` bindings are built from the library checkout
+# (see scripts/pi-setup.sh); they are not on PyPI.
+
+[tool.setuptools.packages.find]
+include = ["dashboard*", "ledwire*"]   # the relay (relay/) has its own image
+
+[tool.setuptools.package-data]
+dashboard = ["fonts/*.bdf", "fonts/AUTHORS", "fonts/LICENSE-DejaVu.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "relay"]           # ledwire and the relay package
